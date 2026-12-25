@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const money = n => '$' + Number(n).toLocaleString('en-US');
 const KEY = 'apartment-map-draft';
-const FIELDS = ['name', 'address', 'area', 'phone', 'manager', 'link', 'priceDate', 'priceNote', 'notes'];
+const FIELDS = ['name', 'address', 'area', 'phone', 'manager', 'link', 'priceDate', 'priceNote', 'notes', 'laundry'];
 let published = [], list = [], selected = null, editing = false, target = null, spot = null, undo = null, timer;
 
 const map = L.map('map').setView([39.845, -105.085], 12);
@@ -45,6 +45,7 @@ function render() {
     return `<li class="apt${a === selected ? ' on' : ''}" data-i="${i}"><h2><button type="button">${esc(a.name)}</button></h2>
 <p class="price">${priceText(a)} <small>2-bedroom${a.priceDate ? ', ' + esc(a.priceDate.toLowerCase() === 'undated' ? 'listing date unknown' : a.priceDate) : ''}</small></p>
 ${a.priceNote ? `<p class="mute">${esc(a.priceNote)}</p>` : ''}${a.notes ? `<p>${esc(a.notes)}</p>` : ''}
+<p><b>${a.laundry === 'yes' ? 'In-unit laundry' : a.laundry === 'no' ? 'No in-unit laundry' : 'In-unit laundry not confirmed'}</b></p>
 <p class="mute">${esc(a.address)}${a.manager ? '<br>Managed by ' + esc(a.manager) : ''}</p>
 <div class="links">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Listing</a>` : ''}
 <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a.name + ', ' + a.address)}" target="_blank" rel="noopener">Directions</a>

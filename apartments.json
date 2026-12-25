@@ -7,12 +7,13 @@
     "lng": -105.07391,
     "phone": "720-764-7393",
     "low": 2214,
-    "high": 2249,
+    "high": 2284,
     "priceDate": "Dec 2026",
-    "priceNote": "A few late-December units. Short leases cost much more.",
+    "priceNote": "A few December units. Short leases cost much more.",
     "link": "https://www.maac.com/colorado/denver/maa-promenade/",
     "manager": "",
-    "notes": "Shops and restaurants within walking distance; next to train tracks."
+    "notes": "Shops and restaurants within walking distance; next to train tracks.",
+    "laundry": "yes"
   },
   {
     "name": "Avalon Westminster Promenade",
@@ -27,7 +28,8 @@
     "priceNote": "Low end is Avalon's own starting price; high end is from a listing site.",
     "link": "https://www.avaloncommunities.com/colorado/westminster-apartments/avalon-westminster-promenade",
     "manager": "AvalonBay",
-    "notes": "Ask about parking fees and the building WiFi plan."
+    "notes": "Ask about parking fees and the building WiFi plan.",
+    "laundry": "yes"
   },
   {
     "name": "Covell on the Promenade",
@@ -42,22 +44,8 @@
     "priceNote": "From summer move-in listings.",
     "link": "https://www.rentcafe.com/apartments/co/westminster/legacy-on-the-promenade0/default.aspx",
     "manager": "",
-    "notes": "By a small lake and Westminster City Park."
-  },
-  {
-    "name": "Walnut Creek Apartments",
-    "area": "North Westminster",
-    "address": "10350 Dover St, Westminster, CO 80021",
-    "lat": 39.8843,
-    "lng": -105.092,
-    "phone": "303-404-1560",
-    "low": 1825,
-    "high": 1890,
-    "priceDate": "Undated",
-    "priceNote": "Starting prices. Income limits apply to some or all units.",
-    "link": "https://www.rentcafe.com/apartments/co/westminster/walnut-creek-apartments0/default.aspx",
-    "manager": "Asset Living",
-    "notes": "Income-restricted housing: ask whether you qualify before touring."
+    "notes": "By a small lake and Westminster City Park.",
+    "laundry": "yes"
   },
   {
     "name": "Ezlyn Westminster",
@@ -72,7 +60,8 @@
     "priceNote": "From fall move-in listings; includes required fees.",
     "link": "https://www.apartments.com/ezlyn-westminster-westminster-co/0dczl43/",
     "manager": "",
-    "notes": "Just west of Wadsworth."
+    "notes": "Just west of Wadsworth.",
+    "laundry": "yes"
   },
   {
     "name": "Eagles Landing at Church Ranch",
@@ -87,7 +76,8 @@
     "priceNote": "",
     "link": "https://www.rentcafe.com/apartments/co/westminster/eagles-landing-2/default.aspx",
     "manager": "",
-    "notes": "The south side faces open space and a creek."
+    "notes": "The south side faces open space and a creek.",
+    "laundry": "yes"
   },
   {
     "name": "Windsor Westminster",
@@ -102,7 +92,8 @@
     "priceNote": "Starting prices by unit. Short leases cost much more.",
     "link": "https://www.rentcafe.com/apartments/co/westminster/windsor-westminster/default.aspx",
     "manager": "Windsor",
-    "notes": "Roughly midway between the Promenade and Olde Town Arvada."
+    "notes": "Roughly midway between the Promenade and Olde Town Arvada.",
+    "laundry": "yes"
   },
   {
     "name": "The Village at Legacy Ridge",
@@ -117,7 +108,8 @@
     "priceNote": "Units available now through March 2027.",
     "link": "https://www.rentcafe.com/apartments/co/westminster/the-village-of-legacy-ridge/default.aspx",
     "manager": "",
-    "notes": "Trails nearby."
+    "notes": "Trails nearby.",
+    "laundry": "yes"
   },
   {
     "name": "Solana Olde Town Station",
@@ -132,7 +124,8 @@
     "priceNote": "Combined from several listing sites.",
     "link": "https://www.apartments.com/solana-olde-town-station-arvada-co/8ekv7h3",
     "manager": "Greystar",
-    "notes": "Walkable to Olde Town Arvada and the train."
+    "notes": "Walkable to Olde Town Arvada and the train.",
+    "laundry": "yes"
   },
   {
     "name": "The Russell",
@@ -147,7 +140,8 @@
     "priceNote": "Low end seen Oct 2026; high end from a summer listing.",
     "link": "https://www.rentcafe.com/apartments/co/arvada/the-russell-new/default.aspx",
     "manager": "Greystar",
-    "notes": "Across from the RTD station."
+    "notes": "Across from the RTD station.",
+    "laundry": "yes"
   },
   {
     "name": "Park Place Olde Town",
@@ -162,7 +156,8 @@
     "priceNote": "High end includes required fees.",
     "link": "https://www.rentcafe.com/apartments/co/arvada/park-place-olde-town/default.aspx",
     "manager": "",
-    "notes": "Smaller complex beside a park, blocks from Olde Town."
+    "notes": "Smaller complex beside a park, blocks from Olde Town.",
+    "laundry": "yes"
   },
   {
     "name": "Water Tower Flats",
@@ -177,7 +172,8 @@
     "priceNote": "Combined from two listing sites.",
     "link": "https://www.apartments.com/water-tower-flats-arvada-co/ts1klsc",
     "manager": "Greystar",
-    "notes": "Close to Olde Town and the train."
+    "notes": "Close to Olde Town and the train.",
+    "laundry": "yes"
   },
   {
     "name": "Arvada Point Flats",
@@ -192,7 +188,8 @@
     "priceNote": "One site no longer shows prices, so confirm availability.",
     "link": "https://www.rentcafe.com/apartments/co/arvada/arvada-point-flats/default.aspx",
     "manager": "",
-    "notes": "Near a community garden and Walmart."
+    "notes": "Near a community garden and Walmart.",
+    "laundry": "yes"
   },
   {
     "name": "Caroline Ralston Creek",
@@ -207,7 +204,8 @@
     "priceNote": "Includes required fees.",
     "link": "https://www.apartments.com/caroline-ralston-creek-arvada-co/z551xdz",
     "manager": "",
-    "notes": "Near groceries and bus stops. Has offered virtual tours."
+    "notes": "Near groceries and bus stops. Has offered virtual tours.",
+    "laundry": "yes"
   },
   {
     "name": "Gateway Arvada Ridge",
@@ -222,7 +220,8 @@
     "priceNote": "Includes required fees.",
     "link": "https://www.apartments.com/gateway-arvada-ridge-arvada-co/7t8ky8z/",
     "manager": "",
-    "notes": "Some units face the Front Range."
+    "notes": "Some units face the Front Range.",
+    "laundry": "yes"
   },
   {
     "name": "Timberline Farms",
@@ -237,6 +236,167 @@
     "priceNote": "Fees are extra.",
     "link": "https://www.apartments.com/timberline-farms-arvada-co/nfd73lq/",
     "manager": "",
-    "notes": "Near I-70, with bike trails toward Olde Town."
+    "notes": "Near I-70, with bike trails toward Olde Town.",
+    "laundry": "yes"
+  },
+  {
+    "name": "Cortland Broomfield",
+    "address": "11585 Destination Dr, Broomfield, CO 80021",
+    "lat": 39.90647,
+    "lng": -105.09276,
+    "phone": "720-782-0637",
+    "low": 2107,
+    "high": 2498,
+    "priceDate": "Undated",
+    "priceNote": "Combined from two listing sites.",
+    "link": "https://www.zillow.com/apartments/broomfield-co/cortland-broomfield/CjmTt4",
+    "manager": "Cortland",
+    "notes": "In the Arista neighborhood, near shops and restaurants.",
+    "area": "Broomfield",
+    "laundry": "yes"
+  },
+  {
+    "name": "Cortland at Coalton",
+    "address": "501 Summit Blvd, Broomfield, CO 80021",
+    "lat": 39.92682,
+    "lng": -105.13731,
+    "phone": "720-790-7455",
+    "low": 2233,
+    "high": 2653,
+    "priceDate": "Partly 2025",
+    "priceNote": "High end is from fall 2025.",
+    "link": "https://www.zillow.com/apartments/broomfield-co/cortland-at-coalton/BLsr9C",
+    "manager": "Cortland",
+    "notes": "Near FlatIron Crossing.",
+    "area": "Broomfield",
+    "laundry": "yes"
+  },
+  {
+    "name": "The Lock at Flatirons",
+    "address": "460 Flatiron Blvd, Broomfield, CO 80021",
+    "lat": 39.9256,
+    "lng": -105.12897,
+    "phone": "719-416-5485",
+    "low": 2132,
+    "high": null,
+    "priceDate": "Undated",
+    "priceNote": "Starting price only.",
+    "link": "https://www.apartments.com/the-lock-at-flatirons-broomfield-co/k4d0x5b",
+    "manager": "",
+    "notes": "Near FlatIron Crossing and US 36. Has a page on Greystar's site, so ask who manages it.",
+    "area": "Broomfield",
+    "laundry": "yes"
+  },
+  {
+    "name": "Marquis at Town Centre",
+    "address": "1001 E 1st Ave, Broomfield, CO 80020",
+    "lat": 39.9173,
+    "lng": -105.06075,
+    "phone": "866-544-1701",
+    "low": 2208,
+    "high": null,
+    "priceDate": "Early 2025",
+    "priceNote": "Old price, so expect it to have changed.",
+    "link": "https://www.rentcafe.com/apartments/co/broomfield/marquis-at-town-centre/default.aspx",
+    "manager": "Marquis",
+    "notes": "Beside a park, walking path and the public library.",
+    "area": "Broomfield",
+    "laundry": "yes"
+  },
+  {
+    "name": "Camden Interlocken",
+    "address": "705 Eldorado Blvd, Broomfield, CO 80021",
+    "lat": 39.92446,
+    "lng": -105.1322,
+    "phone": "720-707-1797",
+    "low": 2219,
+    "high": null,
+    "priceDate": "Undated",
+    "priceNote": "Starting price from Camden's site.",
+    "link": "https://www.zillow.com/apartments/broomfield-co/camden-interlocken/5XhvXg",
+    "manager": "Camden",
+    "notes": "Mountain views from some units.",
+    "area": "Broomfield",
+    "laundry": "yes"
+  },
+  {
+    "name": "Camden Flatirons",
+    "address": "120 Edgeview Dr, Broomfield, CO 80021",
+    "lat": 39.91664,
+    "lng": -105.1022,
+    "phone": "720-899-3221",
+    "low": 2179,
+    "high": 2329,
+    "priceDate": "Undated",
+    "priceNote": "Starting prices from Camden's site.",
+    "link": "https://www.camdenliving.com/apartments/broomfield-co/camden-flatirons",
+    "manager": "Camden",
+    "notes": "Mountain views from some units.",
+    "area": "Broomfield",
+    "laundry": "yes"
+  },
+  {
+    "name": "Destination at Arista",
+    "address": "8705 Parkland St, Broomfield, CO 80021",
+    "lat": 39.90384,
+    "lng": -105.09483,
+    "phone": "720-897-0200",
+    "low": 1942,
+    "high": null,
+    "priceDate": "Undated",
+    "priceNote": "Starting price only.",
+    "link": "https://www.apartments.com/destination-at-arista-apartments-broomfield-co/hhyrc90",
+    "manager": "IRT Living",
+    "notes": "In the Arista neighborhood.",
+    "area": "Broomfield",
+    "laundry": "yes"
+  },
+  {
+    "name": "Harvest Station",
+    "address": "11775 Wadsworth Blvd, Broomfield, CO 80020",
+    "lat": 39.90964,
+    "lng": -105.08484,
+    "phone": "833-667-0465",
+    "low": 1875,
+    "high": 2285,
+    "priceDate": "Undated",
+    "priceNote": "Fees are extra.",
+    "link": "https://www.rentcafe.com/apartments/co/broomfield/harvest-station/default.aspx",
+    "manager": "Four Peaks",
+    "notes": "On Wadsworth. Some units have attached garages.",
+    "area": "Broomfield",
+    "laundry": "yes"
+  },
+  {
+    "name": "Olivean",
+    "address": "8251 Transit Way, Broomfield, CO 80021",
+    "lat": 39.90894,
+    "lng": -105.08964,
+    "phone": "720-351-4652",
+    "low": 2772,
+    "high": null,
+    "priceDate": "Undated",
+    "priceNote": "Starting price only.",
+    "link": "https://www.rentcafe.com/apartments/co/broomfield/olivean-apartments/default.aspx",
+    "manager": "",
+    "notes": "Newer construction in the Arista neighborhood.",
+    "area": "Broomfield",
+    "laundry": "yes"
+  },
+  {
+    "name": "Windsor Flatirons",
+    "address": "13780 Del Corso Way, Broomfield, CO 80020",
+    "lat": 39.94539,
+    "lng": -105.12171,
+    "phone": "720-818-7715",
+    "low": 2193,
+    "high": 2338,
+    "priceDate": "Undated",
+    "priceNote": "Starting prices from two listing sites.",
+    "link": "https://www.zillow.com/apartments/broomfield-co/windsor-flatirons/5ZXcsQ",
+    "manager": "Windsor",
+    "notes": "Mountain views. You'll need a car for most errands.",
+    "area": "Broomfield",
+    "laundry": "yes"
   }
 ]

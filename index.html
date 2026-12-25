@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Westminster and Arvada apartments</title>
-<meta name="description" content="Map of apartment complexes in Westminster and Arvada, Colorado, with 2-bedroom rent ranges.">
+<title>Westminster, Arvada and Broomfield apartments</title>
+<meta name="description" content="Map of apartment complexes in Westminster, Arvada and Broomfield, Colorado, with 2-bedroom rent ranges.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2a10 10 0 0 0-10 10c0 7 10 18 10 18s10-11 10-18A10 10 0 0 0 16 2' fill='%23002868'/><circle cx='16' cy='12' r='4' fill='%23ffc72c'/></svg>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head><body>
-<header><div><h1>Westminster and Arvada apartments</h1><p id="summary">Loading the list…</p></div>
+<header><div><h1>Westminster, Arvada and Broomfield apartments</h1><p id="summary">Loading the list…</p></div>
 <button id="edit" type="button" aria-pressed="false">Edit list</button></header>
 <div id="draft" hidden><span id="drafttext"></span><span class="acts"><button id="publish" type="button">Publish</button><button id="discard" type="button" class="quiet">Discard</button></span></div>
 <main><div id="map" role="region" aria-label="Map of apartments"></div>
@@ -19,7 +19,7 @@
 </div>
 <button id="add" type="button" hidden>Add an apartment</button>
 <ul id="list"></ul>
-<p class="fine">2-bedroom prices are advertised rents gathered from public listing sites on Dec 25, 2026. Some listings are older, and fees may be extra. Confirm with the leasing office. Pins are approximate.</p>
+<p class="fine">2-bedroom prices are advertised rents gathered from public listing sites on Dec 25, 2026. Some listings are older, and fees may be extra. Confirm with the leasing office. Every complex listed on Dec 25, 2026 advertises in-unit laundry, but it may not be in every unit. Pins are approximate.</p>
 </section></main>
 <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
 <dialog id="form"><form method="dialog"><h2 id="ftitle">Add an apartment</h2>
@@ -30,6 +30,7 @@
 <div class="two"><label>2-bedroom low ($)<input id="f-low" type="number" min="0" inputmode="numeric"></label><label>2-bedroom high ($)<input id="f-high" type="number" min="0" inputmode="numeric"></label></div>
 <div class="two"><label>Price checked<input id="f-priceDate" placeholder="Mar 2027"></label><label>Area<input id="f-area" list="areas"><datalist id="areas"></datalist></label></div>
 <div class="two"><label>Phone<input id="f-phone" type="tel"></label><label>Manager<input id="f-manager"></label></div>
+<label>In-unit laundry<select id="f-laundry"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
 <label>Listing link<input id="f-link" type="url" placeholder="https://"></label>
 <label>Price note<input id="f-priceNote"></label>
 <label>Notes<textarea id="f-notes" rows="2"></textarea></label>

@@ -1,6 +1,6 @@
-# Westminster and Arvada apartments
+# Westminster, Arvada and Broomfield apartments
 
-An interactive map of apartment complexes in Westminster and Arvada, Colorado, with 2-bedroom rent ranges.
+An interactive map of apartment complexes in Westminster, Arvada and Broomfield, Colorado, with 2-bedroom rent ranges.
 
 ## Add, change or remove an apartment
 
