@@ -13,6 +13,30 @@ tiles(map);
 const pins = L.layerGroup().addTo(map);
 let picker, pickPin;
 
+// Other complexes nearby that are not on the list, drawn as purple outlines.
+let unlisted = [];
+const others = L.layerGroup().addTo(map);
+const key = s => s.toLowerCase().replace(/\b(the|apartments?|at)\b|[^a-z0-9]/g, '');
+function popup(o, at) {
+  const d = document.createElement('div');
+  d.innerHTML = `<h2>${esc(o.name)}</h2><p>${esc(o.address)}</p><p>${esc(o.note || 'Not on the list. Rent and laundry have not been checked.')}</p>
+<p><a href="https://www.google.com/search?q=${encodeURIComponent(o.name + ' apartments ' + o.address + ' 2 bedroom rent')}" target="_blank" rel="noopener">Look up rent</a></p><button type="button">Add to list</button>`;
+  d.lastElementChild.onclick = () => { map.closePopup(); openForm(null, {name: o.name, address: o.address, low: o.low, laundry: o.laundry, lat: at.lat, lng: at.lng}); };
+  return d;
+}
+function drawOthers() {
+  others.clearLayers();
+  if (!$('others').checked) return;
+  const have = new Set(list.map(a => key(a.name)));
+  for (const o of unlisted) {
+    if (have.has(key(o.name))) continue;
+    const style = {color: '#7b1fa2', weight: 2.5, dashArray: map.getZoom() < 14 ? null : '6 4', fillColor: '#7b1fa2', fillOpacity: .15};
+    const shape = o.outline ? L.polygon(o.outline, style) : L.circle(o.point, {...style, radius: 110});
+    const at = o.outline ? L.latLngBounds(o.outline).getCenter() : L.latLng(o.point);
+    shape.bindTooltip(esc(o.name), {sticky: true}).bindPopup(() => popup(o, at)).addTo(others);
+  }
+}
+
 // Edits stay in this browser until apartments.json is updated on GitHub.
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 function save() {
@@ -64,6 +88,7 @@ ${editing ? `<button type="button" class="quiet" data-do="edit">Edit</button><bu
       icon: L.divIcon({className: 'pin' + (a === selected ? ' on' : ''), iconSize: [0, 0], html: dot ? '<i></i>' : `<b>${n ? money(n) : '?'}</b>`})})
       .on('click', () => { select(a); document.querySelector('.apt.on')?.scrollIntoView({block: 'nearest'}); }).addTo(pins);
   }
+  drawOthers();
   $('add').hidden = !editing;
   $('edit').textContent = editing ? 'Done editing' : 'Edit list';
   $('edit').setAttribute('aria-pressed', editing);
@@ -77,9 +102,10 @@ function select(a, move) {
 }
 function fit() {
   const p = list.filter(a => Number.isFinite(a.lat)).map(a => [a.lat, a.lng]);
-  if (p.length) map.fitBounds(p, {padding: [45, 45], maxZoom: 15});
+  map.invalidateSize(); if (p.length) map.fitBounds(p, {paddingTopLeft: [45, 65], paddingBottomRight: [45, 30], maxZoom: 15});
 }
-map.on('zoomend', render);
+map.on('zoomend', () => { if (!map._popup?.isOpen()) render(); });
+$('others').onchange = drawOthers;
 for (const id of ['q', 'area', 'max', 'sort']) $(id).addEventListener('input', render);
 $('edit').onclick = () => { editing = !editing; render(); };
 $('add').onclick = () => openForm(null);
@@ -104,17 +130,18 @@ function setSpot(lat, lng, zoom) {
   else pickPin = L.circleMarker(spot, {radius: 9, color: '#fff', weight: 3, fillColor: '#bf0a30', fillOpacity: 1}).addTo(picker);
   if (zoom) picker.setView(spot, zoom);
 }
-function openForm(a) {
+function openForm(a, start) {
   target = a; spot = null; $('err').textContent = '';
   $('ftitle').textContent = a ? 'Edit ' + a.name : 'Add an apartment';
-  for (const f of FIELDS) $('f-' + f).value = a?.[f] ?? '';
-  $('f-low').value = a?.low ?? ''; $('f-high').value = a?.high ?? '';
+  const v = a || start;
+  for (const f of FIELDS) $('f-' + f).value = v?.[f] ?? '';
+  $('f-low').value = v?.low ?? ''; $('f-high').value = a?.high ?? '';
   $('found').textContent = 'Or click the small map to place the pin.';
   $('form').showModal();
   if (!picker) { picker = L.map('pick').setView([39.845, -105.085], 11); tiles(picker); picker.on('click', e => setSpot(e.latlng.lat, e.latlng.lng)); }
   if (pickPin) { pickPin.remove(); pickPin = null; }
   picker.invalidateSize(); picker.setView([39.845, -105.085], 11);
-  if (a && Number.isFinite(a.lat)) setSpot(a.lat, a.lng, 15);
+  if (v && Number.isFinite(v.lat)) setSpot(v.lat, v.lng, 15);
 }
 async function find() {
   const q = $('f-address').value.trim(); if (!q) { $('found').textContent = 'Type an address first.'; return false; }
@@ -167,5 +194,6 @@ $('discard').onclick = () => { const before = list; list = published; selected =
       if (d && Array.isArray(d.list)) same(d.list, published) ? localStorage.removeItem(KEY) : list = d.list;
     } catch {}
     render(); fit();
+    try { unlisted = await (await fetch('unlisted.json', {cache: 'no-store'})).json(); drawOthers(); } catch {}
   } catch { $('summary').textContent = 'The list could not be loaded. Check that apartments.json is valid, then reload.'; }
 })();

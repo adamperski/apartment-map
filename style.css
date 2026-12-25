@@ -45,3 +45,9 @@ form>*{margin-bottom:12px}#pick{height:190px;border-radius:6px}
 #err{color:light-dark(#bf0a30,#ff9aa9);margin:0}ol li{margin:10px 0}
 @media(max-width:800px){html,body{height:auto}main{display:block}#map{height:48vh}section{overflow:visible;padding:16px}header{padding:14px 16px}}
 .pin i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#002868;border:3px solid #fff;box-shadow:0 1px 4px #0006}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:12px;font-size:16px;font-weight:400;cursor:pointer}
+.check input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:var(--act)}
+.check i{display:inline-block;width:22px;height:14px;margin-left:6px;vertical-align:-2px;border:2px dashed light-dark(#7b1fa2,#d79bf0);background:#7b1fa233}
+.leaflet-popup-content{font:15px/1.4 Overpass,"Segoe UI",sans-serif;color:#111a2e}
+.leaflet-popup-content h2{font-size:17px;margin:0}.leaflet-popup-content p{margin:6px 0}
+.leaflet-popup-content a{color:#0b3fa8}.leaflet-popup-content button{background:#002868;color:#fff}

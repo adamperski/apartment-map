@@ -13,7 +13,8 @@ You can also edit `apartments.json` directly on GitHub.
 ## Files
 
 - `apartments.json`: the list
+- `unlisted.json`: other complexes shown as purple outlines. They disappear from the map once added to the list
 - `index.html`, `style.css`, `app.js`: the site
 - `vendor/`: Leaflet 1.9.4 (BSD-2-Clause)
 
-Map data © OpenStreetMap contributors. Rents are advertised prices from public listing sites and go out of date quickly.
+Map data and property outlines © OpenStreetMap contributors, available under the Open Database License. Rents are advertised prices from public listing sites and go out of date quickly.
