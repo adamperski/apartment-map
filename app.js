@@ -100,8 +100,21 @@ function select(a, move) {
   selected = a; render();
   if (move && Number.isFinite(a.lat)) map.setView([a.lat, a.lng], Math.max(map.getZoom(), 15));
 }
+// Optional personal marker, read only from the link (#home=lat,lng,label). It is never saved or published.
+let home = null, homePin;
+function readHome() {
+  let m = null;
+  try { m = decodeURIComponent(location.hash).match(/^#home=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(.{1,80})$/); } catch {}
+  homePin?.remove(); homePin = home = null;
+  if (!m || Math.abs(m[1]) > 90 || Math.abs(m[2]) > 180) return;
+  home = [+m[1], +m[2]];
+  homePin = L.marker(home, {zIndexOffset: 2000, alt: m[3], title: m[3],
+    icon: L.divIcon({className: 'home', iconSize: [0, 0], html: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3z"/></svg><b>${esc(m[3])}</b>`})}).addTo(map);
+}
+addEventListener('hashchange', () => { readHome(); fit(); });
 function fit() {
   const p = list.filter(a => Number.isFinite(a.lat)).map(a => [a.lat, a.lng]);
+  if (home) p.push(home);
   map.invalidateSize(); if (p.length) map.fitBounds(p, {paddingTopLeft: [45, 65], paddingBottomRight: [45, 30], maxZoom: 15});
 }
 map.on('zoomend', () => { if (!map._popup?.isOpen()) render(); });
@@ -193,7 +206,7 @@ $('discard').onclick = () => { const before = list; list = published; selected =
       const d = JSON.parse(localStorage.getItem(KEY));
       if (d && Array.isArray(d.list)) same(d.list, published) ? localStorage.removeItem(KEY) : list = d.list;
     } catch {}
-    render(); fit();
+    readHome(); render(); fit();
     try { unlisted = await (await fetch('unlisted.json', {cache: 'no-store'})).json(); drawOthers(); } catch {}
   } catch { $('summary').textContent = 'The list could not be loaded. Check that apartments.json is valid, then reload.'; }
 })();

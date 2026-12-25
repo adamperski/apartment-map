@@ -10,6 +10,10 @@ An interactive map of apartment complexes in Westminster, Arvada and Broomfield,
 
 You can also edit `apartments.json` directly on GitHub.
 
+## Show a personal marker
+
+Add `#home=latitude,longitude,label` to the end of the site address. The marker appears only for people who open that link. It is not stored in this repository.
+
 ## Files
 
 - `apartments.json`: the list
