@@ -53,3 +53,4 @@ form>*{margin-bottom:12px}#pick{height:190px;border-radius:6px}
 .leaflet-popup-content a{color:#0b3fa8}.leaflet-popup-content button{background:#002868;color:#fff}
 .home svg{position:absolute;left:-18px;top:-18px;width:36px;height:36px;padding:6px;border-radius:50%;background:#ffc72c;border:3px solid #bf0a30;fill:#111a2e}
 .home b{position:absolute;left:0;top:21px;transform:translateX(-50%);background:#ffc72c;color:#111a2e;border:2px solid #bf0a30;border-radius:6px;padding:3px 7px 1px;font:800 14px/1.2 Overpass,"Segoe UI",sans-serif;white-space:nowrap}
+.home b{white-space:normal;width:max-content;max-width:150px;text-align:center}

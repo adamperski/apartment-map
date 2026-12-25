@@ -120,7 +120,7 @@ addEventListener('hashchange', () => { readHome(); fit(); });
 function fit() {
   const p = list.filter(a => Number.isFinite(a.lat)).map(a => [a.lat, a.lng]);
   p.push(...homes);
-  map.invalidateSize(); if (p.length) map.fitBounds(p, {paddingTopLeft: [45, 65], paddingBottomRight: [45, 30], maxZoom: 15});
+  map.invalidateSize(); if (p.length) map.fitBounds(p, {paddingTopLeft: [homes.length ? 85 : 45, 65], paddingBottomRight: [homes.length ? 85 : 45, homes.length ? 75 : 30], maxZoom: 15});
 }
 map.on('zoomend', () => { if (!map._popup?.isOpen()) render(); });
 $('others').onchange = drawOthers;
