@@ -100,21 +100,26 @@ function select(a, move) {
   selected = a; render();
   if (move && Number.isFinite(a.lat)) map.setView([a.lat, a.lng], Math.max(map.getZoom(), 15));
 }
-// Optional personal marker, read only from the link (#home=lat,lng,label). It is never saved or published.
-let home = null, homePin;
+// Optional personal markers, read only from the link (#home=lat,lng,label;lat,lng,label). They are never saved or published.
+let homes = [];
+const homePins = L.layerGroup().addTo(map);
 function readHome() {
-  let m = null;
-  try { m = decodeURIComponent(location.hash).match(/^#home=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(.{1,80})$/); } catch {}
-  homePin?.remove(); homePin = home = null;
-  if (!m || Math.abs(m[1]) > 90 || Math.abs(m[2]) > 180) return;
-  home = [+m[1], +m[2]];
-  homePin = L.marker(home, {zIndexOffset: 2000, alt: m[3], title: m[3],
-    icon: L.divIcon({className: 'home', iconSize: [0, 0], html: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3z"/></svg><b>${esc(m[3])}</b>`})}).addTo(map);
+  homes = []; homePins.clearLayers();
+  let text = '';
+  try { text = decodeURIComponent(location.hash); } catch {}
+  if (!text.startsWith('#home=')) return;
+  for (const part of text.slice(6).split(';').slice(0, 10)) {
+    const m = part.match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(.{1,80})$/);
+    if (!m || Math.abs(m[1]) > 90 || Math.abs(m[2]) > 180) continue;
+    homes.push([+m[1], +m[2]]);
+    L.marker([+m[1], +m[2]], {zIndexOffset: 2000, alt: m[3], title: m[3],
+      icon: L.divIcon({className: 'home', iconSize: [0, 0], html: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3z"/></svg><b>${esc(m[3])}</b>`})}).addTo(homePins);
+  }
 }
 addEventListener('hashchange', () => { readHome(); fit(); });
 function fit() {
   const p = list.filter(a => Number.isFinite(a.lat)).map(a => [a.lat, a.lng]);
-  if (home) p.push(home);
+  p.push(...homes);
   map.invalidateSize(); if (p.length) map.fitBounds(p, {paddingTopLeft: [45, 65], paddingBottomRight: [45, 30], maxZoom: 15});
 }
 map.on('zoomend', () => { if (!map._popup?.isOpen()) render(); });
