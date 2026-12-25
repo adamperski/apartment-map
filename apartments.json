@@ -398,5 +398,37 @@
     "notes": "Mountain views. You'll need a car for most errands.",
     "area": "Broomfield",
     "laundry": "yes"
+  },
+  {
+    "name": "Bell Broomfield",
+    "address": "11996 Ridge Pkwy, Broomfield, CO 80021",
+    "lat": 39.91099,
+    "lng": -105.15215,
+    "phone": "720-882-0427",
+    "low": 1980,
+    "high": 2290,
+    "priceDate": "Undated",
+    "priceNote": "Starting prices from two listing sites.",
+    "link": "https://www.rentcafe.com/apartments/co/broomfield/bell-broomfield/default.aspx",
+    "manager": "Bell Partners",
+    "notes": "On Ridge Parkway beside open space, next door to Stonegate.",
+    "area": "Broomfield",
+    "laundry": "yes"
+  },
+  {
+    "name": "Stonegate",
+    "address": "11815 Ridge Pkwy, Broomfield, CO 80021",
+    "lat": 39.91043,
+    "lng": -105.1539,
+    "phone": "303-395-1240",
+    "low": 1735,
+    "high": 2051,
+    "priceDate": "Undated",
+    "priceNote": "Starting prices from two listing sites.",
+    "link": "https://www.rentcafe.com/apartments/co/broomfield/stonegate-apartments-9/default.aspx",
+    "manager": "Summit Management Services",
+    "notes": "Next door to Bell Broomfield. Ask about parking, and inspect the unit before move-in.",
+    "area": "Broomfield",
+    "laundry": "yes"
   }
 ]
